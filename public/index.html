@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Page | Social & Form Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+
+        .main-login-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        .login-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .left-panel {
+            background: #f8f9fa;
+            flex: 1 1 40%;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .left-panel h3 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+            user-select: none;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-btn.google {
+            background: #db4437;
+        }
+
+        .social-btn.google:hover {
+            background: #b33329;
+        }
+
+        .social-btn.facebook {
+            background: #1877f2;
+        }
+
+        .social-btn.facebook:hover {
+            background: #145dbf;
+        }
+
+        .social-btn.twitter {
+            background: #1da1f2;
+        }
+
+        .social-btn.twitter:hover {
+            background: #0d8ddb;
+        }
+
+        .right-panel {
+            flex: 1 1 60%;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            font-size: 1rem;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.7);
+            outline: none;
+        }
+
+        .btn-login {
+            margin-top: 25px;
+            padding: 12px;
+            font-size: 1.2rem;
+            background: #667eea;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: #5566d4;
+        }
+
+        @media (max-width: 768px) {
+            .login-wrapper {
+                flex-direction: column;
+                max-width: 400px;
+            }
+
+            .left-panel,
+            .right-panel {
+                flex: none;
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .social-btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="main-login-section">
+        <div class="login-wrapper">
+            <!-- Left Side: Social Login saifi Start-->
+            <div class="left-panel">
+                <h3>Login with Social Account</h3>
+                <a href="/auth/google" class="social-btn google" title="Login with Google">
+                    <i class="bi bi-google"></i> Google
+                </a>
+
+                <a href="/auth/facebook" class="social-btn facebook" title="Login with Facebook">
+                    <i class="bi bi-facebook"></i> Facebook
+                </a>
+
+                <a href="https://twitter.com/login" target="_blank" rel="noopener noreferrer" class="social-btn twitter"
+                    title="Login with Twitter">
+                    <i class="bi bi-twitter"></i> Twitter
+                </a>
+            </div>
+            <!-- Left Side: Social Login saifi END-->
+
+            <!-- Right Side: Login Form  saifi Start-->
+            <div class="right-panel">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="nameInput" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="nameInput" placeholder="Enter your name" required />
+                        <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="emailInput" placeholder="Enter your email"
+                            required />
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="passwordInput" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="passwordInput" placeholder="Enter your password"
+                            required minlength="6" />
+                        <div class="invalid-feedback">
+                            Password must be at least 6 characters long.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-login w-100">Login</button>
+                </form>
+            </div>
+            <!-- Right Side: Login Form  saifi Start-->
+
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form validation with Bootstrap's custom styles
+        (() => {
+            "use strict";
+
+            const form = document.getElementById("loginForm");
+
+            form.addEventListener(
+                "submit",
+                (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    if (!form.checkValidity()) {
+                        form.classList.add("was-validated");
+                    } else {
+                        // For demo: just show alert on successful validation
+                        alert("Login successful!\nName: " + form.nameInput.value);
+                        form.reset();
+                        form.classList.remove("was-validated");
+                    }
+                },
+                false
+            );
+        })();
+    </script>
+</body>
+
+</html>
